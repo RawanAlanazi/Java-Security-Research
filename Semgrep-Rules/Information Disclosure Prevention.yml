@@ -1,0 +1,14 @@
+rules:
+- id: info-disclosure-secure
+  languages: [java]
+  severity: WARNING
+  message: Sensitive information may be exposed to users
+
+  patterns:
+    - pattern-either:
+        - pattern: $E.printStackTrace();
+        - pattern: return $E.getMessage();
+
+  metadata:
+    category: "#7 Information Disclosure Prevention"
+    guideline: "Secure Coding Guidelines for Java SE - Do not expose internal exception details"

@@ -1,0 +1,33 @@
+rules:
+- id: input-validation-secure
+  languages: [java]
+  severity: ERROR
+  message: Untrusted input used in dangerous operation (Potential Injection risk)
+  patterns:
+    - pattern-either:
+
+        # OS command execution
+        - pattern: Runtime.getRuntime().exec($X)
+
+        - patterns:
+            - pattern: new ProcessBuilder($X)
+            - pattern-not: new ProcessBuilder("...")
+
+        # Dynamic SQL execution
+        - patterns:
+            - pattern-either:
+                - pattern: $ST.execute($QUERY)
+                - pattern: $ST.executeQuery($QUERY)
+                - pattern: $ST.executeUpdate($QUERY)
+            - pattern-not: $ST.execute("...")
+            - pattern-not: $ST.executeQuery("...")
+            - pattern-not: $ST.executeUpdate("...")
+
+        # User-controlled format string only
+        - patterns:
+            - pattern: String.format($FMT,...)
+            - pattern-not: String.format("...",...)
+
+  metadata:
+    category: "#1 Input Validation"
+    guideline: "Secure Coding Guidelines for Java SE - Validate and sanitize all untrusted input before use in commands, SQL, or dynamic operations"

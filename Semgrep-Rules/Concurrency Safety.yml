@@ -1,0 +1,11 @@
+rules:
+- id: concurrency-secure
+  languages: [java]
+  severity: WARNING
+  message: Potential thread safety issue with shared mutable state
+  patterns:
+    - pattern: static $T $X
+    - pattern: $X = new $Y(...)
+  metadata:
+    category: "#5 Concurrency Safety"
+    guideline: "Secure Coding Guidelines - Avoid unsafe shared mutable state"

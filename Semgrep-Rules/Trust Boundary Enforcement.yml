@@ -1,0 +1,14 @@
+rules:
+- id: trust-boundary-secure
+  languages: [java]
+  severity: ERROR
+  message: Untrusted input crossing trust boundary into execution logic
+  patterns:
+    - pattern-either:
+        - pattern: Class.forName($X)
+        - pattern: $OBJ.getClass().getMethod($X)
+        - pattern: new ObjectInputStream(...).readObject()
+        - pattern: Files.readAllBytes(Paths.get($X))
+  metadata:
+    category: "#6 Trust Boundary Enforcement"
+    guideline: "Secure Coding Guidelines - Do not allow external input to control execution flow"

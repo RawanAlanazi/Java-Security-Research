@@ -1,0 +1,28 @@
+rules:
+- id: resource-not-closed
+  languages: [java]
+  severity: WARNING
+
+  message: Resource may not be properly closed (possible resource leak)
+
+  patterns:
+    - pattern-either:
+        - pattern: Socket $R = new Socket(...);
+        - pattern: ServerSocket $R = new ServerSocket(...);
+        - pattern: InputStream $R = ...;
+        - pattern: OutputStream $R = ...;
+        - pattern: Connection $R = ...;
+
+    - pattern-not-inside: |
+        try ($R = ...) {
+          ...
+        }
+
+    - pattern-not-inside: |
+        ...
+        $R.close();
+        ...
+
+  metadata:
+    category: "#9 Resource Management"
+    guideline: "Secure Coding Guidelines for Java SE - Use try-with-resources or close resources explicitly"

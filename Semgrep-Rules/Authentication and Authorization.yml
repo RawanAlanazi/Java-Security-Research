@@ -1,0 +1,18 @@
+rules:
+- id: authz-secure
+  languages: [java]
+  severity: ERROR
+  message: Missing or bypassed authorization check on sensitive endpoint
+  patterns:
+    - pattern: |
+        @RequestMapping(...)
+        public $RET $FUNC(...) { ... }
+    - pattern-not-inside: |
+        @PreAuthorize(...)
+        public $RET $FUNC(...) { ... }
+    - pattern-not-inside: |
+        @RequiresPermissions(...)
+        public $RET $FUNC(...) { ... }
+  metadata:
+    category: "#3 Authentication and Authorization"
+    guideline: "Secure Coding Guidelines - Enforce authorization on all sensitive operations"

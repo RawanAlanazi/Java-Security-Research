@@ -1,0 +1,10 @@
+rules:
+- id: insecure-network-secure
+  languages: [java]
+  severity: WARNING
+  message: Insecure network communication without encryption
+  patterns:
+    - pattern: new Socket(...)
+  metadata:
+    category: "#4 Networking Security"
+    guideline: "Secure Coding Guidelines - Use TLS (SSLSocket) for all sensitive communications"

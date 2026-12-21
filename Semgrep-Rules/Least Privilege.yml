@@ -1,0 +1,10 @@
+rules:
+- id: least-privilege-secure
+  languages: [java]
+  severity: INFO
+  message: Excessive privilege usage detected
+  patterns:
+    - pattern: hasRole("ADMIN")
+  metadata:
+    category: "#8 Least Privilege"
+    guideline: "Secure Coding Guidelines - Grant minimum required privileges"

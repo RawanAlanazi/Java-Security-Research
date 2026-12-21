@@ -1,0 +1,15 @@
+rules:
+- id: exception-message-disclosure
+  languages: [java]
+  severity: WARNING
+
+  message: Potential information disclosure via exception message
+
+  pattern-either:
+    - pattern: System.out.println($PREFIX + $EX.getMessage())
+    - pattern: System.err.println($PREFIX + $EX.getMessage())
+
+  metadata:
+    category: "#11 Exception Handling"
+    secondary: "#7 Information Disclosure Prevention"
+    guideline: "Do not expose exception messages to users"

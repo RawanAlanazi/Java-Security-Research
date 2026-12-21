@@ -1,0 +1,12 @@
+rules:
+- id: sensitive-data-secure
+  languages: [java]
+  severity: ERROR
+
+  message: Possible hardcoded sensitive data detected
+
+  pattern-regex: '(?i)(password|passwd|pwd|secret|token|apikey|api_key|privatekey|private_key)\s*=\s*"[^"]+"'
+
+  metadata:
+    category: "#10 Sensitive Data Protection"
+    guideline: "Secure Coding Guidelines for Java SE - Do not hardcode sensitive information"

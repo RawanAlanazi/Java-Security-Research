@@ -1,0 +1,8 @@
+Metric,Ready Semgrep Rules,Custom Semgrep YAML Rules
+Total violations (60 files),110,161
+Files with >=1 violation,22,19
+Files with 0 violations,38,41
+Files detected by both rulesets (overlap),17,17
+Files detected exclusively by this ruleset,5,2
+Violations in overlapping files,102,142
+Violations in exclusive files,3,6

@@ -12,3 +12,5 @@ This repository contains the research artifact for evaluating developer adherenc
 - **Example Command:**
   ```bash
   semgrep --config rules/ dataset/
+
+  Lightweight baseline check (`results/baseline_overlap_summary.csv`): Ready Semgrep rules (110 violations across 22 files) are included solely as an overlap reference alongside the custom rules (161 violations across 19 files; 17 overlapping files).  
